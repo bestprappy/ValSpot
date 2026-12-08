@@ -31,7 +31,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { AGENTS } from "@/features/lineups/catalog";
 import { LINEUPS } from "@/features/lineups/data";
 import { AgentDotSwatch } from "@/features/style-guide/components/AgentDotSwatch";
@@ -72,18 +71,14 @@ export default function StylePage() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-section px-base py-section">
       <header className="flex flex-col gap-base">
-        <div className="flex items-start justify-between gap-base">
-          <div className="flex flex-col gap-tight">
-            <p className="font-mono text-caption tracking-label text-primary-soft uppercase">
-              Internal · temporary
-            </p>
-            <h1 className="text-display font-bold">Style sandbox</h1>
-            <p className="max-w-2xl text-lead text-muted-foreground">
-              Every token and core component in one place. Switch the theme to
-              check both palettes.
-            </p>
-          </div>
-          <ThemeToggle />
+        <div className="flex flex-col gap-tight">
+          <p className="font-mono text-caption tracking-label text-primary-soft uppercase">
+            Internal · temporary
+          </p>
+          <h1 className="text-display font-bold">Style sandbox</h1>
+          <p className="max-w-2xl text-lead text-muted-foreground">
+            Every token and core component in one place.
+          </p>
         </div>
         <StyleNav links={sectionLinks} />
         <Separator />
@@ -92,7 +87,7 @@ export default function StylePage() {
       <StyleSection
         id="colors"
         title="Colors"
-        description="All values are OKLCH and live in src/app/globals.css. Use the token utilities (bg-surface, text-muted-foreground), never Tailwind's default palette. Every neutral is tinted purple."
+        description="All values are OKLCH and live in src/app/globals.css. Use the token utilities (bg-surface, text-muted-foreground), never Tailwind's default palette. Everything is cool grey; color comes only from agents and sides."
       >
         {colorGroups.map((group) => (
           <StyleSubsection

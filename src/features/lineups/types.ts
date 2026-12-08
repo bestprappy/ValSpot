@@ -14,7 +14,7 @@ export interface Lineup extends LineupLocation {
   id: string;
   /** Short name shown on the card, e.g. "C cubby 1". */
   title: string;
-  /** Ability name, e.g. "Hot Hands". */
+  /** Ability slug from AGENT_ABILITIES, e.g. "hot-hands". */
   ability: string;
   /** How to throw it, e.g. "Jump throw". */
   technique: string;

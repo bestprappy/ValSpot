@@ -3,6 +3,8 @@
 import { useCallback, useRef } from "react";
 import { useAtom, useAtomValue } from "jotai";
 
+import { AgentGlow } from "@/features/lineups/components/AgentGlow";
+import { AgentShowcase } from "@/features/lineups/components/AgentShowcase";
 import { LineupCard } from "@/features/lineups/components/LineupCard";
 import { LineupGrid } from "@/features/lineups/components/lineup-grid/LineupGrid";
 import { LineupMarker } from "@/features/lineups/components/LineupMarker";
@@ -17,12 +19,15 @@ import {
   getAgentName,
   getMapMinimapSrc,
   getMapName,
+  getRoleName,
 } from "@/features/lineups/lib/catalog-media";
 import {
   activeLineupAtom,
   activeSpotAtom,
   agentAtom,
+  glowAgentsAtom,
   mapAtom,
+  roleAtom,
   sideAtom,
   visibleLineupsAtom,
   visibleSpotsAtom,
@@ -36,10 +41,12 @@ export function LineupMap() {
   const map = useAtomValue(mapAtom);
   const side = useAtomValue(sideAtom);
   const agent = useAtomValue(agentAtom);
+  const role = useAtomValue(roleAtom);
   const lineups = useAtomValue(visibleLineupsAtom);
   const spots = useAtomValue(visibleSpotsAtom);
   const [activeLineup, setActiveLineup] = useAtom(activeLineupAtom);
   const activeSpot = useAtomValue(activeSpotAtom);
+  const glowAgents = useAtomValue(glowAgentsAtom);
 
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -48,7 +55,7 @@ export function LineupMap() {
     [setActiveLineup],
   );
 
-  // Opening a lineup from the grid scrolls back up so its card is in view.
+  // "Show on map" from the grid's viewer scrolls back up to the card.
   const openFromGrid = useCallback(
     (id: string) => {
       setActiveLineup(id);
@@ -64,7 +71,11 @@ export function LineupMap() {
   );
 
   const mapName = getMapName(map);
-  const scope = agent ? `${getAgentName(agent)} ${side}` : side;
+  const scope = agent
+    ? `${getAgentName(agent)} ${side}`
+    : role
+      ? `${getRoleName(role)} ${side}`
+      : side;
   const lineupCount = `${lineups.length} ${scope} ${lineups.length === 1 ? "lineup" : "lineups"}`;
 
   return (
@@ -72,15 +83,13 @@ export function LineupMap() {
       aria-label={`${mapName} lineups`}
       className="flex min-w-0 flex-col gap-section"
     >
-      {/* Fills the screen under the header; the grid scrolls in below. */}
-      <div
-        ref={stageRef}
-        className="scroll-mt-[calc(3.5rem+1px+1.5rem)] lg:h-[calc(100dvh-3.5rem-1px-3rem)]"
-      >
+      {/* Fills the screen; the grid scrolls in below. */}
+      <div ref={stageRef} className="scroll-mt-group lg:h-[calc(100dvh-3rem)]">
         <MapStage focused={activeLineup !== null}>
           <MapStageMinimap
             src={getMapMinimapSrc(map)}
             alt={`${mapName} minimap`}
+            backdrop={<AgentGlow agents={glowAgents} />}
           >
             {spots.map((spot) => (
               <LineupMarker
@@ -103,16 +112,22 @@ export function LineupMap() {
                 onSelect={setActiveLineup}
                 onClose={closeLineup}
               />
-            ) : lineups.length > 0 ? (
-              <StageHint
-                title={`${lineupCount} on ${mapName}`}
-                description="Pick a dot on the map to see where to stand, where to aim, and where it lands."
-              />
             ) : (
-              <StageHint
-                title={`No ${scope} lineups on ${mapName} yet`}
-                description="Switch the side or pick another agent to see more."
-              />
+              // The agent the filters point at (or the one with the most
+              // lineups here) stands over the hint.
+              <AgentShowcase agent={glowAgents[0]}>
+                {lineups.length > 0 ? (
+                  <StageHint
+                    title={`${lineupCount} on ${mapName}`}
+                    description="Pick a dot on the map to see where to stand, where to aim, and where it lands."
+                  />
+                ) : (
+                  <StageHint
+                    title={`No ${scope} lineups on ${mapName} yet`}
+                    description="Switch the side or pick another agent to see more."
+                  />
+                )}
+              </AgentShowcase>
             )}
           </MapStageAside>
 
@@ -133,7 +148,7 @@ export function LineupMap() {
         // Collapse "See more" again whenever the filters change.
         key={`${map}-${side}-${agent ?? "all"}`}
         title={`${mapName} ${scope} lineups`}
-        onSelect={openFromGrid}
+        onShowOnMap={openFromGrid}
       />
     </section>
   );

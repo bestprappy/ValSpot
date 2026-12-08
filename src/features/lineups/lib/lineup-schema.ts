@@ -1,4 +1,5 @@
 import {
+  AGENT_ABILITIES,
   AGENTS,
   LINEUP_CATEGORIES,
   MAPS,
@@ -13,7 +14,7 @@ import {
 } from "@/features/lineups/lib/lineup-media";
 import type { Lineup } from "@/features/lineups/types";
 
-/** Longest title, ability, or technique the card has room for. */
+/** Longest title or technique the card has room for. */
 export const LINEUP_TEXT_MAX = 60;
 
 const mapSlugs: readonly string[] = MAPS.map((map) => map.slug);
@@ -94,8 +95,20 @@ export function parseLineup(value: unknown): ParseResult {
 
   const title = readText(value, "title", "Title");
   if (typeof title !== "string") return { ok: false, ...title };
-  const ability = readText(value, "ability", "Ability");
-  if (typeof ability !== "string") return { ok: false, ...ability };
+  const { ability } = value;
+  const abilities: readonly { slug: string }[] =
+    AGENT_ABILITIES[agent as AgentSlug];
+  if (
+    typeof ability !== "string" ||
+    !abilities.some((item) => item.slug === ability)
+  ) {
+    return {
+      ok: false,
+      error: ability
+        ? `Unknown ability "${String(ability)}" for ${agent}.`
+        : "Ability is required.",
+    };
+  }
   const technique = readText(value, "technique", "Technique");
   if (typeof technique !== "string") return { ok: false, ...technique };
 

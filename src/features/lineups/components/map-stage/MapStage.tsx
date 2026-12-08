@@ -104,12 +104,19 @@ export function MapStage({ children, focused, className }: MapStageProps) {
 interface MapStageMinimapProps {
   src: string;
   alt: string;
+  /** Drawn behind the minimap image, e.g. a color glow. */
+  backdrop?: ReactNode;
   /** Markers, positioned in percent of the minimap. */
   children?: ReactNode;
 }
 
 /** Square minimap that fills the free space on desktop. */
-export function MapStageMinimap({ src, alt, children }: MapStageMinimapProps) {
+export function MapStageMinimap({
+  src,
+  alt,
+  backdrop,
+  children,
+}: MapStageMinimapProps) {
   useMapStageContext();
 
   return (
@@ -117,6 +124,7 @@ export function MapStageMinimap({ src, alt, children }: MapStageMinimapProps) {
     // largest size that fits both its width and height.
     <div className="map-stage-minimap flex w-full min-w-0 justify-center lg:[container-type:size] lg:h-full lg:flex-1 lg:items-center">
       <div className="relative aspect-square w-full lg:w-[min(100cqw,100cqh)]">
+        {backdrop}
         <Image
           key={src}
           src={src}

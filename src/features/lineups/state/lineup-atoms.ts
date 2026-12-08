@@ -1,7 +1,8 @@
 import { atom } from "jotai";
 
-import type { AgentSlug, MapSlug } from "@/features/lineups/catalog";
+import type { AgentRole, AgentSlug, MapSlug } from "@/features/lineups/catalog";
 import { LINEUPS } from "@/features/lineups/data";
+import { getAgentRole } from "@/features/lineups/lib/catalog-media";
 import {
   groupLineupsBySpot,
   type LineupSpot,
@@ -34,7 +35,20 @@ export const mapAtom = filterAtom<MapSlug>("haven");
 export const sideAtom = filterAtom<LineupSide>("attack");
 /** `null` shows lineups for every agent. */
 export const agentAtom = filterAtom<AgentSlug | null>(null);
-export const agentQueryAtom = atom("");
+const roleFilterAtom = filterAtom<AgentRole | null>(null);
+
+/**
+ * `null` shows every role. Picking a role drops a selected agent from
+ * another role, so the two filters never contradict each other.
+ */
+export const roleAtom = atom(
+  (get) => get(roleFilterAtom),
+  (get, set, next: AgentRole | null) => {
+    set(roleFilterAtom, next);
+    const agent = get(agentAtom);
+    if (next && agent && getAgentRole(agent) !== next) set(agentAtom, null);
+  },
+);
 
 /** Selects an agent, or clears the filter when it is already selected. */
 export const toggleAgentAtom = atom(null, (get, set, slug: AgentSlug) => {
@@ -67,17 +81,54 @@ export const agentLineupCountsAtom = atom<ReadonlyMap<AgentSlug, number>>(
   },
 );
 
-/** The dots drawn on the minimap. */
+/** How many lineups each role has on the current map and side. */
+export const roleLineupCountsAtom = atom<ReadonlyMap<AgentRole, number>>(
+  (get) => {
+    const counts = new Map<AgentRole, number>();
+    for (const lineup of get(mapSideLineupsAtom)) {
+      const role = getAgentRole(lineup.agent);
+      counts.set(role, (counts.get(role) ?? 0) + 1);
+    }
+    return counts;
+  },
+);
+
+/** The dots drawn on the minimap: the agent filter wins over the role. */
 export const visibleLineupsAtom = atom<readonly Lineup[]>((get) => {
   const agent = get(agentAtom);
+  const role = get(roleAtom);
   const lineups = get(mapSideLineupsAtom);
-  return agent ? lineups.filter((lineup) => lineup.agent === agent) : lineups;
+  if (agent) return lineups.filter((lineup) => lineup.agent === agent);
+  if (role) {
+    return lineups.filter((lineup) => getAgentRole(lineup.agent) === role);
+  }
+  return lineups;
 });
 
 /** The markers on the minimap: lineups sharing an agent and spot merge. */
 export const visibleSpotsAtom = atom<readonly LineupSpot[]>((get) =>
   groupLineupsBySpot(get(visibleLineupsAtom)),
 );
+
+const MAX_GLOW_AGENTS = 3;
+
+/**
+ * Agents whose colors tint the glow behind the minimap: the selected agent,
+ * or else the (up to three) agents with the most lineups on screen. Empty
+ * falls back to the brand grey.
+ */
+export const glowAgentsAtom = atom<readonly AgentSlug[]>((get) => {
+  const agent = get(agentAtom);
+  if (agent) return [agent];
+  const counts = new Map<AgentSlug, number>();
+  for (const lineup of get(visibleLineupsAtom)) {
+    counts.set(lineup.agent, (counts.get(lineup.agent) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, MAX_GLOW_AGENTS)
+    .map(([slug]) => slug);
+});
 
 /** The lineup whose card is open, or `null`. */
 export const activeLineupAtom = atom(

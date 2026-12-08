@@ -4,7 +4,9 @@ import { memo, useState, type Ref } from "react";
 import Image from "next/image";
 import { ImageOffIcon } from "lucide-react";
 
+import { AbilityIcon } from "@/features/lineups/components/AbilityIcon";
 import {
+  getAbilityName,
   getAgentIconSrc,
   getAgentName,
 } from "@/features/lineups/lib/catalog-media";
@@ -16,6 +18,7 @@ interface LineupTileProps {
   lineup: Lineup;
   /** 1-based position in the list, shown as "01", "02", ... */
   index: number;
+  /** Its card is open on the map. */
   active: boolean;
   /** Show the agent's icon next to the title (when every agent is listed). */
   showAgent: boolean;
@@ -25,7 +28,7 @@ interface LineupTileProps {
 
 /**
  * A lineup in the grid under the map: numbered screenshot, title, and how
- * to throw it. Clicking it opens the same card as its dot on the map.
+ * to throw it. Clicking it opens the screenshots full screen.
  */
 export const LineupTile = memo(function LineupTile({
   lineup,
@@ -43,7 +46,7 @@ export const LineupTile = memo(function LineupTile({
     <button
       ref={ref}
       type="button"
-      aria-pressed={active}
+      aria-haspopup="dialog"
       data-agent={lineup.agent}
       onClick={() => onSelect(lineup.id)}
       className={cn(
@@ -97,8 +100,16 @@ export const LineupTile = memo(function LineupTile({
           <span className="truncate font-heading text-body font-semibold">
             {lineup.title}
           </span>
-          <span className="truncate font-mono text-caption text-muted-foreground">
-            {lineup.ability} · {lineup.technique}
+          <span className="flex min-w-0 items-center gap-hairline font-mono text-caption text-muted-foreground">
+            <AbilityIcon
+              agent={lineup.agent}
+              ability={lineup.ability}
+              className="size-4 text-agent"
+            />
+            <span className="truncate">
+              {getAbilityName(lineup.agent, lineup.ability)} ·{" "}
+              {lineup.technique}
+            </span>
           </span>
         </span>
       </span>

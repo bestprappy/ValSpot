@@ -17,8 +17,10 @@ interface AgentOptionProps {
 }
 
 /**
- * Agent portrait button. The picker hides agents without lineups here; one
- * can still show (dimmed) while selected after a map or side switch.
+ * Agent portrait button in the agent's signature color (count badge and
+ * selected highlight). Agents without lineups here are dimmed and disabled,
+ * except while selected (after a map or side switch), so the filter can
+ * still be cleared.
  */
 export const AgentOption = memo(function AgentOption({
   slug,
@@ -28,13 +30,16 @@ export const AgentOption = memo(function AgentOption({
   onToggle,
 }: AgentOptionProps) {
   const isEmpty = lineupCount === 0;
+  const disabled = isEmpty && !selected;
 
   return (
     <button
       type="button"
       aria-pressed={selected}
+      disabled={disabled}
+      data-agent={slug}
       onClick={() => onToggle(slug)}
-      className="group/agent flex w-full cursor-pointer flex-col items-center gap-hairline rounded-xl py-hairline text-caption text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/15 aria-pressed:text-foreground"
+      className="group/agent flex w-full cursor-pointer flex-col items-center gap-hairline rounded-xl py-hairline text-caption text-muted-foreground transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 enabled:hover:bg-accent enabled:hover:text-foreground disabled:cursor-not-allowed disabled:text-subtle-foreground aria-pressed:bg-agent/15 aria-pressed:text-foreground"
     >
       <span className="relative">
         <Image
@@ -43,16 +48,14 @@ export const AgentOption = memo(function AgentOption({
           width={48}
           height={48}
           className={cn(
-            "size-12 rounded-lg bg-middle object-cover ring-1 ring-border transition-[opacity,filter] group-aria-pressed/agent:ring-2 group-aria-pressed/agent:ring-primary",
-            isEmpty &&
-              !selected &&
-              "opacity-50 grayscale group-hover/agent:opacity-100 group-hover/agent:grayscale-0",
+            "size-12 rounded-lg bg-middle object-cover ring-1 ring-border transition-[opacity,filter] group-aria-pressed/agent:ring-2 group-aria-pressed/agent:ring-agent",
+            disabled && "opacity-40 grayscale",
           )}
         />
         {!isEmpty && (
           <span
             aria-hidden
-            className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-hairline text-caption font-semibold text-primary-foreground ring-2 ring-base"
+            className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-agent px-hairline text-caption font-semibold text-primary-foreground ring-2 ring-base"
           >
             {lineupCount}
           </span>

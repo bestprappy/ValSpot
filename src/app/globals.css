@@ -5,17 +5,18 @@
 @custom-variant dark (&:is(.dark *));
 
 /* -------------------------------------------------------------------------- */
-/*  ValSpot design tokens: purple theme                                       */
+/*  ValSpot design tokens: neutral greys                                      */
 /*                                                                            */
 /*  Palette roles (keep this set compact):                                    */
 /*    - Neutral layers: base -> middle -> surface -> raised (4 tonal steps)   */
 /*    - Text tiers: foreground -> muted-foreground -> subtle-foreground       */
-/*    - Brand: primary (purple fill) + primary-soft (purple text/icons)       */
+/*    - Brand: primary (near-white fill) + primary-soft (accent text/icons)   */
 /*    - Domain: attack / defense side colors                                  */
 /*    - Semantic: success / warning / info / destructive (error)              */
 /*                                                                            */
-/*  All colors are OKLCH, hue ~295 (violet) for every neutral.                */
-/*  Dark theme sits on pure black. Elevated layers are lighter in both themes.*/
+/*  All colors are OKLCH. Neutrals are cool greys (hue ~248, near-zero        */
+/*  chroma: #f8f9fa ... #212529). Color comes only from agents and sides.     */
+/*  Dark only: the base is pure black and elevated layers are lighter.        */
 /* -------------------------------------------------------------------------- */
 
 @theme inline {
@@ -148,101 +149,29 @@
   }
 }
 
-/* ------------------------------- Light theme ------------------------------ */
+/* ---------------------------- Theme (dark only) --------------------------- */
+/*  The site is dark only. <html> carries class="dark" so the shadcn          */
+/*  primitives' dark: variants apply; the tokens themselves live on :root.    */
 :root {
   --radius: 0.375rem;
+  color-scheme: dark;
 
-  /* Tonal layers: darkest at the back, lightest on top */
-  --base: oklch(0.955 0.012 295);
-  --middle: oklch(0.972 0.008 295);
-  --surface: oklch(0.988 0.004 295);
-  --raised: oklch(1 0 0);
-
-  /* Text tiers */
-  --foreground: oklch(0.2 0.04 295);
-  --muted-foreground: oklch(0.42 0.04 295);
-  --subtle-foreground: oklch(0.52 0.035 295);
-
-  /* Brand */
-  --primary: oklch(0.52 0.22 295);
-  --primary-foreground: oklch(0.99 0.005 295);
-  --primary-soft: oklch(0.48 0.2 295);
-
-  /* Domain: sides */
-  --attack: oklch(0.58 0.19 20);
-  --attack-foreground: oklch(0.99 0.005 20);
-  --defense: oklch(0.55 0.11 200);
-  --defense-foreground: oklch(0.99 0.005 200);
-
-  /* Semantic */
-  --success: oklch(0.55 0.13 155);
-  --success-foreground: oklch(0.99 0.005 155);
-  --warning: oklch(0.68 0.15 75);
-  --warning-foreground: oklch(0.2 0.04 75);
-  --info: oklch(0.55 0.14 245);
-  --info-foreground: oklch(0.99 0.005 245);
-  --destructive: oklch(0.55 0.21 27);
-  --destructive-foreground: oklch(0.99 0.005 27);
-
-  /* shadcn role mapping */
-  --background: var(--base);
-  --card: var(--surface);
-  --card-foreground: var(--foreground);
-  --popover: var(--raised);
-  --popover-foreground: var(--foreground);
-  --secondary: var(--middle);
-  --secondary-foreground: var(--foreground);
-  --muted: var(--middle);
-  --accent: oklch(0.93 0.02 295);
-  --accent-foreground: var(--foreground);
-  --border: oklch(0.89 0.015 295);
-  --input: oklch(0.86 0.018 295);
-  --ring: var(--primary);
-
-  --chart-1: var(--primary);
-  --chart-2: oklch(0.65 0.16 320);
-  --chart-3: oklch(0.6 0.13 280);
-  --chart-4: var(--defense);
-  --chart-5: var(--success);
-
-  --sidebar: var(--middle);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-
-  /* Shadow color for drop-shadows on images (e.g. the map) */
-  --shadow-drop: oklch(0.3 0.08 295 / 18%);
-
-  --elevation-surface:
-    inset 0 1px 0 oklch(1 0 0 / 70%), 0 1px 2px oklch(0.2 0.04 295 / 8%);
-  --elevation-raised:
-    inset 0 1px 0 oklch(1 0 0 / 80%), 0 2px 4px oklch(0.2 0.04 295 / 6%),
-    0 8px 20px oklch(0.2 0.04 295 / 8%);
-  --elevation-overlay:
-    0 4px 8px oklch(0.2 0.04 295 / 8%), 0 16px 40px oklch(0.2 0.04 295 / 14%);
-}
-
-/* -------------------------------- Dark theme ------------------------------ */
-.dark {
-  /* Tonal layers: black at the back, lighter purple-greys on top */
-  --base: oklch(0 0 0);
-  --middle: oklch(0.12 0.02 295);
-  --surface: oklch(0.16 0.03 295);
-  --raised: oklch(0.2 0.035 295);
+  /* Tonal layers: black at the back, lighter cool greys on top */
+  --base: oklch(0 0 0); /* #000000 */
+  --middle: oklch(0.18 0.006 248); /* between black and #212529 */
+  --surface: oklch(0.262 0.0095 248); /* #212529 */
+  --raised: oklch(0.306 0.0114 248); /* #2b3035 */
 
   /* Text tiers */
-  --foreground: oklch(0.97 0.01 295);
-  --muted-foreground: oklch(0.8 0.03 295);
-  --subtle-foreground: oklch(0.66 0.035 295);
+  --foreground: oklch(0.982 0.0017 248); /* #f8f9fa */
+  --muted-foreground: oklch(0.867 0.0106 248); /* #ced4da */
+  --subtle-foreground: oklch(0.769 0.0145 248); /* #adb5bd */
 
-  /* Brand */
-  --primary: oklch(0.58 0.22 293);
-  --primary-foreground: oklch(0.99 0.005 295);
-  --primary-soft: oklch(0.78 0.13 295);
+  /* Brand: neutral. A near-white fill with dark text for key actions; the
+     brightest grey for accent text, icons and selected states. */
+  --primary: oklch(0.942 0.0052 248); /* #e9ecef */
+  --primary-foreground: oklch(0.262 0.0095 248); /* #212529 */
+  --primary-soft: oklch(0.982 0.0017 248); /* #f8f9fa */
 
   /* Domain: sides */
   --attack: oklch(0.72 0.16 20);
@@ -269,15 +198,15 @@
   --secondary: var(--raised);
   --secondary-foreground: var(--foreground);
   --muted: var(--middle);
-  --accent: oklch(0.25 0.045 295);
+  --accent: oklch(0.345 0.0133 248); /* #343a40 */
   --accent-foreground: var(--foreground);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 14%);
   --ring: var(--primary-soft);
 
   --chart-1: var(--primary);
-  --chart-2: oklch(0.7 0.16 320);
-  --chart-3: oklch(0.68 0.13 280);
+  --chart-2: oklch(0.769 0.0145 248); /* #adb5bd */
+  --chart-3: oklch(0.558 0.0165 245); /* #6c757d */
   --chart-4: var(--defense);
   --chart-5: var(--success);
 
@@ -305,17 +234,13 @@
 
 /* ------------------------------- Agent colors ----------------------------- */
 /*  Each agent's signature color, used for their dots on the map.             */
-/*  Only chroma + hue are set per agent; lightness comes from the theme        */
-/*  (--agent-l) so every dot stays readable on both the black and light UI.    */
+/*  Only chroma + hue are set per agent; lightness is shared (--agent-l) so   */
+/*  every dot stays equally readable on the black UI.                          */
 /*  Add a rule here whenever an agent is added to AGENTS in catalog.ts.        */
 
 :root {
-  --agent-l: 0.64;
-  --agent: var(--primary);
-}
-
-.dark {
   --agent-l: 0.76;
+  --agent: var(--primary);
 }
 
 /* prettier-ignore */
@@ -355,6 +280,10 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    /* Native scrollbars (page, dropdowns) match the ScrollArea thumb. */
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--foreground) 18%, transparent)
+      transparent;
   }
   html {
     @apply font-sans;
@@ -371,4 +300,115 @@
   ::selection {
     @apply bg-primary/40;
   }
+}
+
+/* A soft radial wash of the agent color (set data-agent on the element, or it
+   falls back to the brand grey). Used for the glow behind the minimap. */
+@utility agent-glow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklch, var(--agent) 30%, transparent) 0%,
+    color-mix(in oklch, var(--agent) 14%, transparent) 45%,
+    transparent 100%
+  );
+}
+
+/* ----------------------------- Agent showcase ----------------------------- */
+/*  <AgentShowcase>: the agent's full-body render in the empty card slot.     */
+
+/* An oval of agent color under the figure's feet. */
+@utility agent-floor {
+  background: radial-gradient(
+    ellipse 55% 30% at 50% 88%,
+    color-mix(in oklch, var(--agent) 26%, transparent) 0%,
+    color-mix(in oklch, var(--agent) 8%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* Fades the figure's legs out so it stands on the hint card below. */
+@utility agent-figure-fade {
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 94%);
+}
+
+/* The agent's name as an outline in their color, behind the figure. */
+@utility agent-name-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklch, var(--agent) 50%, transparent);
+  line-height: 1;
+}
+
+/* ------------------------------ Page backdrop ----------------------------- */
+/*  <AmbientBackdrop> draws these behind the whole page. Keep them faint: the  */
+/*  map is the focus, the backdrop only keeps the black from feeling flat.    */
+
+/* Typed so a change of agent cross-fades the wash instead of snapping. */
+@property --ambient-wash {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+/* A large, very soft wash of the agent color that drifts slowly. Position,
+   size, and --drift-x / --drift-y / --drift-duration come from inline style. */
+@utility ambient-wash {
+  --ambient-wash: color-mix(in oklch, var(--agent) 13%, transparent);
+  background: radial-gradient(
+    closest-side,
+    var(--ambient-wash) 0%,
+    color-mix(in oklch, var(--ambient-wash) 45%, transparent) 55%,
+    transparent 100%
+  );
+  transform: translate3d(-50%, -50%, 0);
+  transition: --ambient-wash 1.2s ease;
+  will-change: transform;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ambient-drift var(--drift-duration, 45s) ease-in-out infinite
+      alternate;
+  }
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(
+        calc(-50% + var(--drift-x, 0px)),
+        calc(-50% + var(--drift-y, 0px)),
+        0
+      )
+      scale(1.12);
+  }
+}
+
+/* A faint tactical dot grid that fades out toward the edges. */
+@utility ambient-grid {
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--foreground) 7%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: var(--spacing-group) var(--spacing-group);
+  mask-image: radial-gradient(
+    ellipse 70% 65% at 60% 45%,
+    #000 0%,
+    transparent 100%
+  );
+}
+
+/* Fades content under the top and bottom edges of a ScrollArea viewport, but
+   only on the side that has more to scroll. Base UI sets the overflow vars. */
+@utility scroll-fade-y {
+  --scroll-fade: 1.5rem;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 min(var(--scroll-fade), var(--scroll-area-overflow-y-start, 0px)),
+    #000
+      calc(
+        100% - min(var(--scroll-fade), var(--scroll-area-overflow-y-end, 0px))
+      ),
+    transparent 100%
+  );
 }

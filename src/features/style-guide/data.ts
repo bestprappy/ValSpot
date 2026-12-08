@@ -77,7 +77,7 @@ export const colorGroups: ColorGroup[] = [
     id: "layers",
     title: "Tonal layers",
     description:
-      "Four purple-tinted steps on a black base. Elevated layers are lighter.",
+      "Four cool grey steps on a black base. Elevated layers are lighter.",
     tokens: [
       { name: "base", swatchClass: "bg-base", usage: "Page background" },
       {
@@ -123,7 +123,7 @@ export const colorGroups: ColorGroup[] = [
     id: "brand",
     title: "Brand + sides",
     description:
-      "Purple for actions and accents, plus attack/defense side colors.",
+      "Neutral grey for actions and accents, plus attack/defense side colors.",
     tokens: [
       {
         name: "primary",
@@ -134,7 +134,7 @@ export const colorGroups: ColorGroup[] = [
       {
         name: "primary-soft",
         swatchClass: "bg-primary-soft",
-        usage: "Purple text, icons, links",
+        usage: "Accent text, icons, links",
       },
       {
         name: "attack",

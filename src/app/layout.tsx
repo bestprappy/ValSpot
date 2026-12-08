@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Chakra_Petch, Geist_Mono } from "next/font/google";
 
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -33,22 +32,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#efecf6" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bodyFont.variable} ${displayFont.variable} ${codeFont.variable} h-full antialiased`}
-      suppressHydrationWarning
+      // Dark only: the class turns on the shadcn primitives' dark: variants.
+      className={`dark ${bodyFont.variable} ${displayFont.variable} ${codeFont.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <AppProviders>
-          <SiteHeader />
           <main className="flex flex-1 flex-col">{children}</main>
         </AppProviders>
       </body>

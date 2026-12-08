@@ -12,6 +12,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 
 import {
+  AGENT_ABILITIES,
   AGENTS,
   LINEUP_CATEGORIES,
   MAPS,
@@ -72,7 +73,7 @@ function createLineup(args: readonly string[]): void {
     `    category: "${category}",`,
     `    slug: "${slug}",`,
     `    title: "",`,
-    `    ability: "",`,
+    `    ability: "", // one of: ${AGENT_ABILITIES[agent as keyof typeof AGENT_ABILITIES].map((item) => item.slug).join(", ")}`,
     `    technique: "",`,
     "    position: { x: 50, y: 50 },",
     "  },",

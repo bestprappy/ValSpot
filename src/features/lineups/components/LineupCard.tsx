@@ -13,11 +13,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { AbilityIcon } from "@/features/lineups/components/AbilityIcon";
 import { LineupImage } from "@/features/lineups/components/LineupImage";
 import { SideBadge } from "@/features/lineups/components/SideBadge";
 import { SpotLineupPicker } from "@/features/lineups/components/SpotLineupPicker";
 import { useMapStageContext } from "@/features/lineups/components/map-stage/MapStage";
 import {
+  getAbilityName,
   getAgentIconSrc,
   getAgentName,
 } from "@/features/lineups/lib/catalog-media";
@@ -43,6 +45,7 @@ export function LineupCard({
 }: LineupCardProps) {
   const { origin, targetRef } = useMapStageContext();
   const agentName = getAgentName(lineup.agent);
+  const abilityName = getAbilityName(lineup.agent, lineup.ability);
   const headingId = `lineup-${lineup.id}-title`;
 
   // Hand focus back to the dot that opened the card, so keyboard users
@@ -88,27 +91,32 @@ export function LineupCard({
           </div>
           <div className="flex min-w-0 flex-col gap-tight">
             <div className="flex flex-wrap items-center gap-tight">
+              <span title={abilityName} className="flex">
+                <AbilityIcon
+                  agent={lineup.agent}
+                  ability={lineup.ability}
+                  className="size-6 text-foreground"
+                />
+                <span className="sr-only">{abilityName}</span>
+              </span>
               <CardTitle className="text-title font-semibold">
                 <h2 id={headingId}>{lineup.title}</h2>
               </CardTitle>
               <SideBadge side={getLineupSide(lineup.category)} />
             </div>
-            {/* Agent color for agent + ability, purple for the throw. */}
+            {/* Agent color for the agent, neutral for the throw. */}
             <ul
               aria-label="Lineup details"
               data-agent={lineup.agent}
               className="flex flex-wrap gap-hairline"
             >
               <li>
-                <Badge className="bg-agent/15 text-agent">{agentName}</Badge>
-              </li>
-              <li>
-                <Badge variant="outline" className="border-agent/40 text-agent">
-                  {lineup.ability}
+                <Badge className="h-6 bg-agent/15 text-agent">
+                  {agentName}
                 </Badge>
               </li>
               <li>
-                <Badge className="bg-primary/15 text-primary-soft">
+                <Badge className="h-6 bg-primary/15 text-primary-soft">
                   <MoveUpRightIcon data-icon="inline-start" aria-hidden />
                   {lineup.technique}
                 </Badge>
