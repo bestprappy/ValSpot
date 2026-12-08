@@ -40,6 +40,7 @@
   /* Agent signature color: set data-agent="<slug>" on an element, then use
      bg-agent / text-agent / ring-agent inside it (see "Agent colors" below) */
   --color-agent: var(--agent);
+  --color-agent-foreground: var(--agent-foreground);
 
   /* Domain + semantic */
   --color-attack: var(--attack);
@@ -241,6 +242,8 @@
 :root {
   --agent-l: 0.76;
   --agent: var(--primary);
+  /* Text on a solid bg-agent fill; dark by default, light for dark agents */
+  --agent-foreground: var(--primary-foreground);
 }
 
 /* prettier-ignore */
@@ -258,7 +261,7 @@
   [data-agent="hush"]      { --agent: oklch(var(--agent-l) 0.08 285); } /* muted violet    */
   [data-agent="iso"]       { --agent: oklch(var(--agent-l) 0.17 290); } /* violet          */
   [data-agent="jett"]      { --agent: oklch(var(--agent-l) 0.09 225); } /* light blue      */
-  [data-agent="kay-o"]     { --agent: oklch(var(--agent-l) 0.13 210); } /* electric cyan   */
+  [data-agent="kay-o"]     { --agent: oklch(0.68 0.17 278); }           /* #828afe light indigo (lighter #5842ff) */
   [data-agent="killjoy"]   { --agent: oklch(var(--agent-l) 0.17 105); } /* yellow-green    */
   [data-agent="miks"]      { --agent: oklch(var(--agent-l) 0.16 95); }  /* yellow          */
   [data-agent="neon"]      { --agent: oklch(var(--agent-l) 0.17 235); } /* electric blue   */
@@ -271,7 +274,7 @@
   [data-agent="sova"]      { --agent: oklch(var(--agent-l) 0.17 255); } /* blue            */
   [data-agent="tejo"]      { --agent: oklch(var(--agent-l) 0.13 70); }  /* amber           */
   [data-agent="veto"]      { --agent: oklch(var(--agent-l) 0.1 160); }  /* slate green     */
-  [data-agent="viper"]     { --agent: oklch(var(--agent-l) 0.2 150); }  /* toxic green     */
+  [data-agent="viper"]     { --agent: oklch(0.879 0.225 133); }         /* #97f540 toxic lime (own lightness) */
   [data-agent="vyse"]      { --agent: oklch(var(--agent-l) 0.18 300); } /* purple          */
   [data-agent="waylay"]    { --agent: oklch(var(--agent-l) 0.12 340); } /* lilac pink      */
   [data-agent="yoru"]      { --agent: oklch(var(--agent-l) 0.18 262); } /* deep blue       */

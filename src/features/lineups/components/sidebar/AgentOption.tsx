@@ -55,7 +55,7 @@ export const AgentOption = memo(function AgentOption({
         {!isEmpty && (
           <span
             aria-hidden
-            className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-agent px-hairline text-caption font-semibold text-primary-foreground ring-2 ring-base"
+            className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-agent px-hairline text-caption font-semibold text-agent-foreground ring-2 ring-base"
           >
             {lineupCount}
           </span>
