@@ -1,0 +1,436 @@
+[
+  {
+    "id": "haven-phoenix-defense-c-cubby-1",
+    "map": "haven",
+    "agent": "phoenix",
+    "category": "defense",
+    "slug": "c-cubby-1",
+    "title": "C cubby 1",
+    "ability": "Hot Hands",
+    "technique": "Jump throw",
+    "position": {
+      "x": 40.2,
+      "y": 76.4
+    }
+  },
+  {
+    "id": "haven-phoenix-defense-c-cubby-2",
+    "map": "haven",
+    "agent": "phoenix",
+    "category": "defense",
+    "slug": "c-cubby-2",
+    "title": "C cubby 2",
+    "ability": "Hot Hands",
+    "technique": "1 Step Jump Throw",
+    "position": {
+      "x": 31.5,
+      "y": 79.7
+    }
+  },
+  {
+    "id": "haven-phoenix-defense-c-long-right",
+    "map": "haven",
+    "agent": "phoenix",
+    "category": "defense",
+    "slug": "c-long-right",
+    "title": "C long (right)",
+    "ability": "Hot Hands",
+    "technique": "Jump throw",
+    "position": {
+      "x": 48.5,
+      "y": 87.8
+    }
+  },
+  {
+    "id": "haven-phoenix-defense-garrage",
+    "map": "haven",
+    "agent": "phoenix",
+    "category": "defense",
+    "slug": "garrage",
+    "title": "Garrage",
+    "ability": "Hot Hands",
+    "technique": "Normal throw",
+    "position": {
+      "x": 50.4,
+      "y": 63.5
+    }
+  },
+  {
+    "id": "haven-phoenix-defense-a-long",
+    "map": "haven",
+    "agent": "phoenix",
+    "category": "defense",
+    "slug": "a-long",
+    "title": "A long",
+    "ability": "Hot Hands",
+    "technique": "Throw",
+    "position": {
+      "x": 44.9,
+      "y": 11.5
+    }
+  },
+  {
+    "id": "haven-phoenix-defense-a-long-cubby-fast",
+    "map": "haven",
+    "agent": "phoenix",
+    "category": "defense",
+    "slug": "a-long-cubby-fast",
+    "title": "A long cubby (Fast)",
+    "ability": "Hot Hands",
+    "technique": "Jump throw",
+    "position": {
+      "x": 42.3,
+      "y": 8.8
+    }
+  },
+  {
+    "id": "haven-phoenix-defense-a-long-cubby-left",
+    "map": "haven",
+    "agent": "phoenix",
+    "category": "defense",
+    "slug": "a-long-cubby-left",
+    "title": "A long cubby (left)",
+    "ability": "Hot Hands",
+    "technique": "Jump throw",
+    "position": {
+      "x": 40.2,
+      "y": 18.1
+    }
+  },
+  {
+    "id": "haven-phoenix-defense-a-retake",
+    "map": "haven",
+    "agent": "phoenix",
+    "category": "defense",
+    "slug": "a-retake",
+    "title": "A Retake",
+    "ability": "Hot Hands",
+    "technique": "Throw",
+    "position": {
+      "x": 32.6,
+      "y": 32.6
+    }
+  },
+  {
+    "id": "haven-phoenix-defense-a-anti-plant-default",
+    "map": "haven",
+    "agent": "phoenix",
+    "category": "defense",
+    "slug": "a-anti-plant-default",
+    "title": "A Anti Plant Default",
+    "ability": "Hot Hands",
+    "technique": "Run + jump throw",
+    "position": {
+      "x": 37.5,
+      "y": 40.2
+    }
+  },
+  {
+    "id": "haven-vyse-defense-a-entrance",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "defense",
+    "slug": "a-entrance",
+    "title": "A Entrance",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 14.4,
+      "y": 54.6
+    }
+  },
+  {
+    "id": "haven-phoenix-attack-a-short",
+    "map": "haven",
+    "agent": "phoenix",
+    "category": "attack",
+    "slug": "a-short",
+    "title": "A Short",
+    "ability": "Hot Hands",
+    "technique": "Throw",
+    "position": {
+      "x": 58.7,
+      "y": 9
+    }
+  },
+  {
+    "id": "bind-vyse-attack-b-deep-ct",
+    "map": "bind",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "b-deep-ct",
+    "title": "B Deep CT",
+    "ability": "Razor Vine",
+    "technique": "Jump throw",
+    "position": {
+      "x": 30,
+      "y": 67.5
+    }
+  },
+  {
+    "id": "haven-vyse-defense-a-short-1",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "defense",
+    "slug": "a-short-1",
+    "title": "A Short 1",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 14.4,
+      "y": 54.6
+    }
+  },
+  {
+    "id": "haven-vyse-defense-a-short-2",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "defense",
+    "slug": "a-short-2",
+    "title": "A Short 2",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 14.4,
+      "y": 54.6
+    }
+  },
+  {
+    "id": "haven-vyse-defense-c-entrance",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "defense",
+    "slug": "c-entrance",
+    "title": "C Entrance",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 21.9,
+      "y": 55.6
+    }
+  },
+  {
+    "id": "haven-vyse-defense-c-entrance-deeper",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "defense",
+    "slug": "c-entrance-deeper",
+    "title": "C Entrance (Deeper)",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 21.9,
+      "y": 55.6
+    }
+  },
+  {
+    "id": "haven-vyse-defense-c-to-a-support",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "defense",
+    "slug": "c-to-a-support",
+    "title": "C to A Support",
+    "ability": "Razor Vine",
+    "technique": "Run + Jump Throw 1 Step",
+    "position": {
+      "x": 42.2,
+      "y": 89.8
+    }
+  },
+  {
+    "id": "haven-vyse-defense-c-cubby",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "defense",
+    "slug": "c-cubby",
+    "title": "C Cubby",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 31.4,
+      "y": 91.5
+    }
+  },
+  {
+    "id": "haven-vyse-attack-a-ct-1",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "a-ct-1",
+    "title": "A CT 1",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 66.1,
+      "y": 28.1
+    }
+  },
+  {
+    "id": "haven-vyse-attack-a-back-site",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "a-back-site",
+    "title": "A Back Site",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 66.1,
+      "y": 28.1
+    }
+  },
+  {
+    "id": "haven-vyse-attack-a-back-site-ct-1",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "a-back-site-ct-1",
+    "title": "A Back Site/CT 1",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 66.1,
+      "y": 28.1
+    }
+  },
+  {
+    "id": "haven-vyse-attack-a-back-site-ct-2",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "a-back-site-ct-2",
+    "title": "A Back Site/CT 2",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 59.5,
+      "y": 17.6
+    }
+  },
+  {
+    "id": "haven-vyse-attack-a-ct-2",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "a-ct-2",
+    "title": "A CT 2",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 58.7,
+      "y": 9
+    }
+  },
+  {
+    "id": "haven-vyse-attack-a-link",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "a-link",
+    "title": "A Link",
+    "ability": "Razor Vine",
+    "technique": "Jump throw",
+    "position": {
+      "x": 78.8,
+      "y": 43
+    }
+  },
+  {
+    "id": "haven-vyse-attack-c-link",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "c-link",
+    "title": "C Link",
+    "ability": "Razor Vine",
+    "technique": "Jump throw",
+    "position": {
+      "x": 78.8,
+      "y": 43
+    }
+  },
+  {
+    "id": "haven-vyse-attack-c-back-site-1",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "c-back-site-1",
+    "title": "C Back Site 1",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 74.6,
+      "y": 74.2
+    }
+  },
+  {
+    "id": "haven-vyse-attack-c-ct1",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "c-ct1",
+    "title": "C CT1",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 72,
+      "y": 75.9
+    }
+  },
+  {
+    "id": "haven-vyse-attack-c-back-site-2",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "c-back-site-2",
+    "title": "C Back Site 2",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 74.3,
+      "y": 77.6
+    }
+  },
+  {
+    "id": "haven-vyse-attack-c-danger",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "c-danger",
+    "title": "C Danger",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 74.3,
+      "y": 77.6
+    }
+  },
+  {
+    "id": "haven-vyse-attack-c-ct-2",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "c-ct-2",
+    "title": "C CT 2",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 74.3,
+      "y": 88.5
+    }
+  },
+  {
+    "id": "haven-vyse-attack-c-garage",
+    "map": "haven",
+    "agent": "vyse",
+    "category": "attack",
+    "slug": "c-garage",
+    "title": "C Garage",
+    "ability": "Razor Vine",
+    "technique": "Throw",
+    "position": {
+      "x": 74.3,
+      "y": 88.5
+    }
+  }
+]

@@ -1,8 +1,8 @@
 # ValSpot
 
-ValSpot is a website for Valorant lineup guides, covering every agent on every map.
+ValSpot is my personal collection of Valorant lineups for every agent on every map.
 
-Pick an agent and a map to find utility lineups: where to stand, where to aim, and when to throw. It covers smokes, mollies, recon darts, flashes, and more, for both attack and defense.
+Pick an agent and a map to see my lineups: where to stand, where to aim, and when to throw. It covers smokes, mollies, recon darts, flashes, and more, for both attack and defense.
 
 ## Features (planned)
 
@@ -13,12 +13,34 @@ Pick an agent and a map to find utility lineups: where to stand, where to aim, a
 
 ## Tech Stack
 
-- [Next.js](https://nextjs.org/) + TypeScript
-- [shadcn/ui](https://ui.shadcn.com/) components with custom design tokens
+- [Next.js 16](https://nextjs.org/) (App Router) + React 19 + TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com/) with OKLCH design tokens
+- [shadcn/ui](https://ui.shadcn.com/) on [Base UI](https://base-ui.com/)
+- [Jotai](https://jotai.org/) for UI state, [TanStack Query](https://tanstack.com/query) for server state
+- [next-themes](https://github.com/pacocoursey/next-themes) for light/dark mode
 
 ## Getting Started
 
-> Setup instructions will be added once the app is scaffolded.
+Requires Node.js 20.9 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). The temporary style sandbox is at [/style](http://localhost:3000/style).
+
+## Scripts
+
+| Command                | What it does                           |
+| ---------------------- | -------------------------------------- |
+| `npm run dev`          | Start the dev server                   |
+| `npm run build`        | Production build                       |
+| `npm run start`        | Serve the production build             |
+| `npm run lint`         | Run ESLint                             |
+| `npm run typecheck`    | Generate route types and run `tsc`     |
+| `npm run format`       | Format with Prettier                   |
+| `npm run format:check` | Check formatting without writing files |
 
 ## Disclaimer
 
