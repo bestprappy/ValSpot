@@ -42,6 +42,14 @@ Open [http://localhost:3000](http://localhost:3000). The temporary style sandbox
 | `npm run format`       | Format with Prettier                   |
 | `npm run format:check` | Check formatting without writing files |
 
+## Deploy (GitHub Pages)
+
+The site deploys as static files to GitHub Pages. `.github/workflows/deploy-pages.yml` builds it with `STATIC_EXPORT=true` on every push to `main` and publishes `out/`.
+
+One-time setup: in the repo settings, set **Pages > Source** to **GitHub Actions**.
+
+The live site is read-only. The `/add` page and `/api/lineups` are `*.dev.tsx` / `*.dev.ts` routes that exist only under `npm run dev`, so they never ship in a build. To add lineups, run the site locally, add them on `/add`, then commit and push to `main`.
+
 ## Disclaimer
 
 ValSpot is a fan-made project and is not affiliated with or endorsed by Riot Games. Valorant and all related assets are trademarks of Riot Games, Inc.

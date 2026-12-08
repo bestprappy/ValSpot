@@ -4,6 +4,7 @@ import {
   type AgentSlug,
   type MapSlug,
 } from "@/features/lineups/catalog";
+import { withBasePath } from "@/lib/base-path";
 
 const agentNames = new Map<AgentSlug, string>(
   AGENTS.map((agent) => [agent.slug, agent.name]),
@@ -22,15 +23,15 @@ export function getMapName(slug: MapSlug): string {
 
 /** `/agents/sova-icon.png` */
 export function getAgentIconSrc(slug: AgentSlug): string {
-  return `/agents/${slug}-icon.png`;
+  return withBasePath(`/agents/${slug}-icon.png`);
 }
 
 /** `/maps/valorant-maps-minimap/haven-minimap.png` */
 export function getMapMinimapSrc(slug: MapSlug): string {
-  return `/maps/valorant-maps-minimap/${slug}-minimap.png`;
+  return withBasePath(`/maps/valorant-maps-minimap/${slug}-minimap.png`);
 }
 
 /** `/maps/valorant-maps-splash/haven-splash.png` */
 export function getMapSplashSrc(slug: MapSlug): string {
-  return `/maps/valorant-maps-splash/${slug}-splash.png`;
+  return withBasePath(`/maps/valorant-maps-splash/${slug}-splash.png`);
 }

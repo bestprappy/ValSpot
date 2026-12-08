@@ -52,6 +52,6 @@ Renaming changes the slug, so the rule below about permanent slugs still applies
 
 - **Names:** lowercase kebab-case everywhere (`c-cubby-1`, not `C Cubby 1`). Agent and map folders use the slugs from `catalog.ts` (`phoenix`, `kay-o`). URLs are case-sensitive on the server even when your disk is not.
 - **Slugs are permanent.** Renaming a file breaks every link to it. Add new maps or agents to `catalog.ts` first.
-- **Format:** `.png`, 16:9 (1920×1080). `next/image` serves a resized, compressed copy to visitors, but the original is what gets stored in the repo and deployed, so keep files reasonably small.
-- **In code:** never write the path by hand. Use `getLineupImageSrc()` from `src/features/lineups/lib/lineup-media.ts`.
+- **Format:** `.png`, 16:9 (1920×1080). GitHub Pages has no image server, so visitors download the original file as it is. Keep files small (a compressed `.webp` or `.jpg` works too).
+- **In code:** never write the path by hand. Use `getLineupImageSrc()` from `src/features/lineups/lib/lineup-media.ts`. It adds the GitHub Pages base path (`/ValSpot`).
 - A map folder can hold a `.gitkeep` so the tree exists before it has images. Delete it once the map has a real lineup.

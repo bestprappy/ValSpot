@@ -3,6 +3,7 @@ import type {
   LineupCategory,
   MapSlug,
 } from "@/features/lineups/catalog";
+import { withBasePath } from "@/lib/base-path";
 
 /** Public URL prefix for lineup images (the public/lineups/ folder). */
 export const LINEUP_MEDIA_ROOT = "/lineups";
@@ -30,7 +31,8 @@ export function isValidLineupSlug(slug: string): boolean {
 
 /**
  * One screenshot per lineup, showing where to stand, where to aim, and
- * where it lands: `/lineups/haven/phoenix/defense/c-cubby-1.png`
+ * where it lands: `/lineups/haven/phoenix/defense/c-cubby-1.png` (behind
+ * the base path on GitHub Pages).
  */
 export function getLineupImageSrc({
   map,
@@ -44,5 +46,7 @@ export function getLineupImageSrc({
       `getLineupImageSrc: lineup slug "${slug}" must be lowercase kebab-case (e.g. "c-cubby-1").`,
     );
   }
-  return `${LINEUP_MEDIA_ROOT}/${map}/${agent}/${category}/${slug}.${imageExtension}`;
+  return withBasePath(
+    `${LINEUP_MEDIA_ROOT}/${map}/${agent}/${category}/${slug}.${imageExtension}`,
+  );
 }
