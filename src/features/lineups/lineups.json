@@ -432,5 +432,327 @@
       "x": 74.3,
       "y": 88.5
     }
+  },
+  {
+    "id": "haven-kay-o-attack-a-long-flash",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "a-long-flash",
+    "title": "A Long Flash",
+    "ability": "flash-drive",
+    "technique": "Throw",
+    "position": {
+      "x": 78.8,
+      "y": 43
+    }
+  },
+  {
+    "id": "haven-kay-o-attack-a-short-flash",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "a-short-flash",
+    "title": "A Short Flash",
+    "ability": "flash-drive",
+    "technique": "Half Step Throw",
+    "position": {
+      "x": 76.5,
+      "y": 36.8
+    }
+  },
+  {
+    "id": "haven-kay-o-attack-a-site-flash-1",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "a-site-flash-1",
+    "title": "A Site Flash 1",
+    "ability": "flash-drive",
+    "technique": "Run + Jump Throw",
+    "position": {
+      "x": 66,
+      "y": 32.9
+    }
+  },
+  {
+    "id": "haven-kay-o-attack-a-site-flash-2",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "a-site-flash-2",
+    "title": "A Site Flash 2",
+    "ability": "flash-drive",
+    "technique": "Jump Throw",
+    "position": {
+      "x": 66.1,
+      "y": 28.1
+    }
+  },
+  {
+    "id": "haven-kay-o-attack-a-site-flash-3",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "a-site-flash-3",
+    "title": "A Site Flash 3",
+    "ability": "flash-drive",
+    "technique": "Throw",
+    "position": {
+      "x": 58.7,
+      "y": 9
+    }
+  },
+  {
+    "id": "haven-kay-o-attack-a-site-knife-combo",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "a-site-knife-combo",
+    "title": "A Site Knife Combo",
+    "ability": "zero-point",
+    "technique": "Throw",
+    "position": {
+      "x": 66.1,
+      "y": 28.1
+    }
+  },
+  {
+    "id": "haven-kay-o-attack-a-back-site-molly-combo",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "a-back-site-molly-combo",
+    "title": "A Back Site Molly Combo",
+    "ability": "frag-ment",
+    "technique": "Throw",
+    "position": {
+      "x": 66.1,
+      "y": 28.1
+    }
+  },
+  {
+    "id": "haven-kay-o-attack-a-site-flash-combo",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "a-site-flash-combo",
+    "title": "A Site FLash Combo",
+    "ability": "flash-drive",
+    "technique": "Half Step +  Jump Throw",
+    "position": {
+      "x": 66.1,
+      "y": 28.1
+    }
+  },
+  {
+    "id": "haven-kay-o-attack-window-flash",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "window-flash",
+    "title": "Window Flash",
+    "ability": "flash-drive",
+    "technique": "Throw",
+    "position": {
+      "x": 78.8,
+      "y": 34.3
+    }
+  },
+  {
+    "id": "haven-kay-o-attack-c-back-site-molly",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "c-back-site-molly",
+    "title": "C Back Site Molly",
+    "ability": "frag-ment",
+    "technique": "Jump Throw",
+    "position": {
+      "x": 74.3,
+      "y": 77.6
+    }
+  },
+  {
+    "id": "haven-kay-o-attack-c-generator-scan",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "c-generator-scan",
+    "title": "C Generator Scan",
+    "ability": "zero-point",
+    "technique": "Throw",
+    "position": {
+      "x": 74.3,
+      "y": 77.6
+    }
+  },
+  {
+    "id": "haven-kay-o-attack-c-site-flash-1",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "attack",
+    "slug": "c-site-flash-1",
+    "title": "C Site Flash 1",
+    "ability": "flash-drive",
+    "technique": "Run + Jump Throw",
+    "position": {
+      "x": 74.3,
+      "y": 88.5
+    }
+  },
+  {
+    "id": "haven-kay-o-defense-c-long-self-peek-flash",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "defense",
+    "slug": "c-long-self-peek-flash",
+    "title": "C Long Self Peek Flash",
+    "ability": "flash-drive",
+    "technique": "Throw",
+    "position": {
+      "x": 35,
+      "y": 91.8
+    }
+  },
+  {
+    "id": "haven-kay-o-defense-c-cubby-molly",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "defense",
+    "slug": "c-cubby-molly",
+    "title": "C Cubby Molly",
+    "ability": "frag-ment",
+    "technique": "Jump Throw",
+    "position": {
+      "x": 35,
+      "y": 91.8
+    }
+  },
+  {
+    "id": "haven-kay-o-defense-c-long-knife",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "defense",
+    "slug": "c-long-knife",
+    "title": "C Long Knife",
+    "ability": "zero-point",
+    "technique": "Jump then Throw",
+    "position": {
+      "x": 35,
+      "y": 91.8
+    }
+  },
+  {
+    "id": "haven-kay-o-defense-a-long-knife-from-c",
+    "map": "haven",
+    "agent": "kay-o",
+    "category": "defense",
+    "slug": "a-long-knife-from-c",
+    "title": "A Long Knife from C",
+    "ability": "zero-point",
+    "technique": "Throw",
+    "position": {
+      "x": 50.6,
+      "y": 89.5
+    }
+  },
+  {
+    "id": "haven-viper-attack-a-heaven-smoke",
+    "map": "haven",
+    "agent": "viper",
+    "category": "attack",
+    "slug": "a-heaven-smoke",
+    "title": "A Heaven Smoke",
+    "ability": "poison-cloud",
+    "technique": "Run + Jump Throw",
+    "position": {
+      "x": 78.8,
+      "y": 45.7
+    }
+  },
+  {
+    "id": "haven-viper-attack-a-heaven-smoke-2",
+    "map": "haven",
+    "agent": "viper",
+    "category": "attack",
+    "slug": "a-heaven-smoke-2",
+    "title": "A Heaven Smoke 2",
+    "ability": "poison-cloud",
+    "technique": "Jump Throw",
+    "position": {
+      "x": 66,
+      "y": 32.9
+    }
+  },
+  {
+    "id": "haven-viper-attack-a-lurk-wall-1",
+    "map": "haven",
+    "agent": "viper",
+    "category": "attack",
+    "slug": "a-lurk-wall-1",
+    "title": "A Lurk Wall 1",
+    "ability": "toxic-screen",
+    "technique": "Click",
+    "position": {
+      "x": 69.3,
+      "y": 34.7
+    }
+  },
+  {
+    "id": "haven-viper-attack-a-ct-oneway-1",
+    "map": "haven",
+    "agent": "viper",
+    "category": "attack",
+    "slug": "a-ct-oneway-1",
+    "title": "A CT Oneway 1",
+    "ability": "poison-cloud",
+    "technique": "Click",
+    "position": {
+      "x": 45.5,
+      "y": 8.8
+    }
+  },
+  {
+    "id": "haven-viper-attack-a-ct-oneway-2",
+    "map": "haven",
+    "agent": "viper",
+    "category": "attack",
+    "slug": "a-ct-oneway-2",
+    "title": "A CT Oneway 2",
+    "ability": "poison-cloud",
+    "technique": "Click",
+    "position": {
+      "x": 52,
+      "y": 17.3
+    }
+  },
+  {
+    "id": "haven-viper-defense-a-short-smoke-from-spawn",
+    "map": "haven",
+    "agent": "viper",
+    "category": "defense",
+    "slug": "a-short-smoke-from-spawn",
+    "title": "A Short Smoke from Spawn",
+    "ability": "poison-cloud",
+    "technique": "Click",
+    "position": {
+      "x": 17.7,
+      "y": 38.5
+    }
+  },
+  {
+    "id": "haven-viper-defense-garage-oneway",
+    "map": "haven",
+    "agent": "viper",
+    "category": "defense",
+    "slug": "garage-oneway",
+    "title": "Garage Oneway",
+    "ability": "poison-cloud",
+    "technique": "Click",
+    "position": {
+      "x": 50.6,
+      "y": 65.9
+    }
   }
 ]
