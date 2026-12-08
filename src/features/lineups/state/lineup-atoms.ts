@@ -1,8 +1,16 @@
 import { atom } from "jotai";
 
-import type { AgentRole, AgentSlug, MapSlug } from "@/features/lineups/catalog";
+import {
+  AGENTS,
+  type AgentRole,
+  type AgentSlug,
+  type MapSlug,
+} from "@/features/lineups/catalog";
 import { LINEUPS } from "@/features/lineups/data";
-import { getAgentRole } from "@/features/lineups/lib/catalog-media";
+import {
+  getAgentAbilities,
+  getAgentRole,
+} from "@/features/lineups/lib/catalog-media";
 import {
   groupLineupsBySpot,
   type LineupSpot,
@@ -15,9 +23,18 @@ import {
 
 const selectedLineupIdAtom = atom<string | null>(null);
 
+/** Picked abilities as `getAbilityKey()` keys. Empty shows every ability. */
+const abilityKeysBaseAtom = atom<readonly string[]>([]);
+
+/** `phoenix/hot-hands`: ability slugs are only unique within an agent. */
+export function getAbilityKey(lineup: Pick<Lineup, "agent" | "ability">) {
+  return `${lineup.agent}/${lineup.ability}`;
+}
+
 /**
- * A filter atom that closes the open lineup card whenever it changes, so a
- * card never reappears after switching away and back.
+ * A filter atom that closes the open lineup card and clears the ability
+ * filter whenever it changes, so a card never reappears after switching away
+ * and back, and picked abilities never outlive the agents they belong to.
  */
 function filterAtom<Value>(initialValue: Value) {
   const valueAtom = atom(initialValue);
@@ -27,6 +44,7 @@ function filterAtom<Value>(initialValue: Value) {
       if (Object.is(get(valueAtom), next)) return;
       set(valueAtom, next);
       set(selectedLineupIdAtom, null);
+      set(abilityKeysBaseAtom, []);
     },
   );
 }
@@ -93,8 +111,11 @@ export const roleLineupCountsAtom = atom<ReadonlyMap<AgentRole, number>>(
   },
 );
 
-/** The dots drawn on the minimap: the agent filter wins over the role. */
-export const visibleLineupsAtom = atom<readonly Lineup[]>((get) => {
+/**
+ * Lineups matching the map, side, agent, and role (the agent wins over the
+ * role), before the ability filter. Ability counts come from here.
+ */
+export const scopeLineupsAtom = atom<readonly Lineup[]>((get) => {
   const agent = get(agentAtom);
   const role = get(roleAtom);
   const lineups = get(mapSideLineupsAtom);
@@ -103,6 +124,64 @@ export const visibleLineupsAtom = atom<readonly Lineup[]>((get) => {
     return lineups.filter((lineup) => getAgentRole(lineup.agent) === role);
   }
   return lineups;
+});
+
+/** The dots on the minimap and the tiles in the grid. */
+export const visibleLineupsAtom = atom<readonly Lineup[]>((get) => {
+  const lineups = get(scopeLineupsAtom);
+  const keys = get(abilityKeysBaseAtom);
+  if (keys.length === 0) return lineups;
+  return lineups.filter((lineup) => keys.includes(getAbilityKey(lineup)));
+});
+
+/**
+ * The ability filter (multi-select; empty shows every ability). Closes the
+ * open card if its lineup is filtered out, so it can't reappear later.
+ */
+export const abilityKeysAtom = atom(
+  (get) => get(abilityKeysBaseAtom),
+  (get, set, next: readonly string[]) => {
+    set(abilityKeysBaseAtom, next);
+    const openId = get(selectedLineupIdAtom);
+    if (
+      openId &&
+      !get(visibleLineupsAtom).some((lineup) => lineup.id === openId)
+    ) {
+      set(selectedLineupIdAtom, null);
+    }
+  },
+);
+
+export interface AbilityOption {
+  key: string;
+  agent: AgentSlug;
+  ability: string;
+  name: string;
+  /** Lineups using it on the current map and side. */
+  count: number;
+}
+
+/**
+ * Abilities to filter by. With an agent picked: their whole kit, unused
+ * abilities included (count 0). Otherwise: every ability that has a lineup
+ * in scope, grouped by agent in catalog order.
+ */
+export const abilityOptionsAtom = atom<readonly AbilityOption[]>((get) => {
+  const counts = new Map<string, number>();
+  for (const lineup of get(scopeLineupsAtom)) {
+    const key = getAbilityKey(lineup);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const selected = get(agentAtom);
+  const agents = selected ? [selected] : AGENTS.map((agent) => agent.slug);
+  return agents.flatMap((agent) =>
+    getAgentAbilities(agent)
+      .map(({ slug, name }) => {
+        const key = getAbilityKey({ agent, ability: slug });
+        return { key, agent, ability: slug, name, count: counts.get(key) ?? 0 };
+      })
+      .filter((option) => selected || option.count > 0),
+  );
 });
 
 /** The markers on the minimap: lineups sharing an agent and spot merge. */

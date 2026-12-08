@@ -18,6 +18,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import { AbilityFilter } from "@/features/lineups/components/lineup-grid/AbilityFilter";
 import { LineupTile } from "@/features/lineups/components/lineup-grid/LineupTile";
 import { LineupViewer } from "@/features/lineups/components/lineup-grid/LineupViewer";
 import { SeeMoreTile } from "@/features/lineups/components/lineup-grid/SeeMoreTile";
@@ -28,6 +29,7 @@ import {
 import {
   activeLineupAtom,
   agentAtom,
+  scopeLineupsAtom,
   visibleLineupsAtom,
 } from "@/features/lineups/state/lineup-atoms";
 import type { Lineup } from "@/features/lineups/types";
@@ -58,12 +60,13 @@ interface LineupGridProps {
 
 /**
  * Every lineup that matches the sidebar filters, as a searchable grid of
- * screenshots. Clicking one opens them full screen. Long lists start
+ * screenshots with ability chips to narrow it further. Clicking one opens them full screen. Long lists start
  * collapsed behind a "See more" tile. Key it by the filters so it collapses
  * (and clears the search) when they change.
  */
 export function LineupGrid({ title, onShowOnMap }: LineupGridProps) {
   const lineups = useAtomValue(visibleLineupsAtom);
+  const scopeCount = useAtomValue(scopeLineupsAtom).length;
   const activeId = useAtomValue(activeLineupAtom)?.id ?? null;
   const showAgent = useAtomValue(agentAtom) === null;
   const [expanded, setExpanded] = useState(false);
@@ -130,9 +133,9 @@ export function LineupGrid({ title, onShowOnMap }: LineupGridProps) {
         >
           {title}
           <span className="font-mono text-body-sm font-normal text-subtle-foreground">
-            {searching
-              ? `${matches.length} of ${lineups.length}`
-              : lineups.length}
+            {matches.length < scopeCount
+              ? `${matches.length} of ${scopeCount}`
+              : scopeCount}
           </span>
         </h2>
 
@@ -172,6 +175,8 @@ export function LineupGrid({ title, onShowOnMap }: LineupGridProps) {
           )}
         </InputGroup>
       </div>
+
+      <AbilityFilter />
 
       <p className="sr-only" aria-live="polite">
         {searching &&
