@@ -1,11 +1,9 @@
 ---
 name: commit
-description: "Commit Navio changes following the project git rules: conventional commit format, correct branch prefix, submodule-first commit order (services -> server -> root), forbidden-path safety scrub, and the dev -> main merge flow. Use when the user asks to commit, push, create a branch, or merge work."
+description: "Commit ValSpot changes following the project git rules: conventional commit format, correct branch prefix, safety scrub for secrets and local files, and the dev -> main merge flow. Use when the user asks to commit, push, create a branch, or merge work."
 ---
 
 # Commit Skill
-
-Authoritative rules live in `.claude/rules/git-commit.md`. This skill is the executable procedure for them. If the two ever disagree, the rules file wins.
 
 ## Use When
 
@@ -15,7 +13,7 @@ The user asks to commit, stage, push, branch, or merge — including phrasings l
 
 `/commit [free text]` — optional hints. Interpret them as:
 
-- A scope or subject hint: `"/commit sidebar active color"` -> use as the commit subject basis.
+- A scope or subject hint: `"/commit lineup card hover"` -> use as the commit subject basis.
 - `no merge` / `--no-merge`: commit and push the working branch only; skip the dev and main merges.
 - `dev only`: merge to dev, stop before main.
 - A branch name: use that branch instead of deriving one.
@@ -24,21 +22,7 @@ If no arguments are given, derive everything from the diff.
 
 ## Repository Layout
 
-Navio is a nested submodule tree. Commit order is always innermost first:
-
-```
-Navio/ (root, github.com/bestprappy/Navio)
-├── client/                            -> Navio-Client
-└── server/                            -> Navio-Server
-    ├── user-management-service/       -> User-Management-Service
-    ├── trip-planning-service/         -> Trip-Planning-Service
-    ├── mobility-and-ev-service/       -> Mobility-and-EV-Service
-    └── community-service/             -> Community-Service
-```
-
-Commit order: `server/<service>` -> `server` -> root. And `client` -> root.
-
-Never commit the root repo before a changed child is committed and pushed — the root would record a stale or unreachable submodule SHA.
+ValSpot is a single repository (Next.js + TypeScript). There are no submodules, so every commit happens in the repo root.
 
 ## Commit Message Format
 
@@ -47,7 +31,7 @@ Never commit the root repo before a changed child is committed and pushed — th
 ```
 
 - Subject in lowercase, imperative, no trailing period, aim for <= 72 chars.
-- `<scope>` is the touched area: `setup`, `deps`, `layout`, `form`, `sidebar`, `auth`, `deploy`, `garage`, `planner`, a service name, etc.
+- `<scope>` is the touched area: `setup`, `deps`, `layout`, `agents`, `maps`, `lineups`, `filters`, `search`, `ui`, `docs`, etc.
 
 Allowed types — exactly these, nothing else:
 
@@ -63,16 +47,16 @@ Allowed types — exactly these, nothing else:
 Examples:
 
 - `chore(setup): init Next.js project with shadcn and tailwind`
-- `feat(form): add multi-step project registration form`
-- `fix(form): fix step 2 validation not triggering on next`
-- `style(sidebar): update sidebar active color to match MODACT orange`
+- `feat(lineups): add lineup detail page with stand and aim screenshots`
+- `fix(filters): fix map filter not resetting when agent changes`
+- `style(agents): update agent card hover state to use accent token`
 
 When the session's attribution guidance specifies a trailer (for example a `Co-Authored-By:` line), end the commit message body with it.
 
 ## Branch Rules
 
-- `main` — production only. **Never commit or push directly to main.**
-- `dev` — integration branch; everything merges here first.
+- `main` — production only. **Never commit or push directly to main** (the one exception is the repository's initial commit).
+- `dev` — integration branch; everything merges here first. If `dev` does not exist yet, create it from `main` and push it before starting work branches.
 - `<type>/<slug>` — work branches, always cut from `dev`.
 
 The branch prefix must match the commit type inside it: `feat/*` holds `feat` commits, `fix/*` holds `fix` commits, and so on. If a change set mixes types, split it into separate commits and, when the types are genuinely unrelated, separate branches.
@@ -80,8 +64,6 @@ The branch prefix must match the commit type inside it: `feat/*` holds `feat` co
 ## Workflow
 
 ### 1. Survey
-
-Run in the root and in every submodule that reports changes:
 
 ```
 git status --short
@@ -92,23 +74,23 @@ git branch --show-current
 
 Read the actual diffs before writing a message — never infer a subject from filenames alone. Group the changes into one commit per coherent unit of work.
 
-### 2. Safety scrub (run before every commit, in every repo)
+### 2. Safety scrub (run before every commit)
 
 These must never be committed:
 
-- `CLAUDE.md`
-- anything under `.claude/`
+- `.claude/settings.local.json`
 - anything under `.vscode/`
 - anything under `.idea/`
 - anything under `.planning/`
 - log files (`*.log`, log directories)
 - `.env` files, keys, certs, dumps
+- `node_modules/`, `.next/`, build output
 
 Procedure:
 
 ```
 git status --short
-git restore --staged CLAUDE.md .claude .vscode .idea .planning
+git restore --staged .claude/settings.local.json .vscode .idea .planning
 git status --short
 ```
 
@@ -116,7 +98,7 @@ git status --short
 
 ### 3. Choose the branch
 
-Check the current branch in the repo you are about to commit.
+Check the current branch.
 
 - On `main`: stop. Do not commit. Move to a proper branch first:
   ```
@@ -127,31 +109,23 @@ Check the current branch in the repo you are about to commit.
 - On `dev`: acceptable for in-progress integration work, but prefer a `<type>/<slug>` branch so the work is easy to review and merge.
 - On a `<type>/<slug>` branch: verify the prefix matches the commit type you are about to use. If it does not, create the correct branch instead of forcing a mismatched type.
 
-Slug: short, kebab-case, describes the work (`feat/registration-form`, `fix/nginx-auth-callback-buffers`).
+Slug: short, kebab-case, describes the work (`feat/lineup-filters`, `fix/map-image-aspect-ratio`).
 
 ### 4. Pull first
 
-Before committing, always sync with `dev` to avoid conflicts:
+If a remote exists, sync with `dev` before committing to avoid conflicts:
 
 ```
 git pull origin dev
 ```
 
-Resolve any conflicts before staging. If the pull produces conflicts you cannot resolve unambiguously, stop and report them.
+Resolve any conflicts before staging. If the pull produces conflicts you cannot resolve unambiguously, stop and report them. If no remote is configured yet, skip this step and say so.
 
-### 5. Commit, innermost repo first
+### 5. Commit
 
-For each changed submodule, deepest first:
-
-1. `cd` into it (or use `git -C <path>`).
-2. Safety scrub (step 2).
-3. Stage the intended paths explicitly — prefer `git add <path>` over `git add -A`.
-4. Commit with the conventional message.
-5. `git push origin <branch>` — the parent needs a reachable SHA.
-
-Then in the parent: `git status --short` should now show the submodule pointer moved. Stage the submodule path itself (`git add client`, `git add server/community-service`) and commit. A pointer-only bump is usually `chore(submodule): bump <name> to <subject>`; if the parent also has its own source changes, commit those separately with their own type.
-
-Repeat outward until the root repo is committed.
+1. Safety scrub (step 2).
+2. Stage the intended paths explicitly — prefer `git add <path>` over `git add -A`.
+3. Commit with the conventional message.
 
 ### 6. Push
 
@@ -159,7 +133,7 @@ Repeat outward until the root repo is committed.
 git push origin <branch>
 ```
 
-Use `-u` on the first push of a new branch. Never force-push a shared branch (`dev`, `main`) — and never force-push at all without the user asking.
+Use `-u` on the first push of a new branch. Never force-push a shared branch (`dev`, `main`) — and never force-push at all without the user asking. If no remote is configured, stop after committing and tell the user.
 
 ### 7. Merge
 
@@ -184,15 +158,13 @@ git push origin main
 
 ## Quality Gate — verify before reporting done
 
-1. No commit landed directly on `main`.
+1. No commit landed directly on `main` (other than the initial commit).
 2. Branch prefix matches every commit type inside it.
-3. `CLAUDE.md`, `.claude/`, `.vscode/`, `.idea/`, `.planning/`, logs, and secrets are absent from every commit.
-4. Every changed submodule was committed and pushed before its parent.
-5. The root repo records the new submodule SHAs, and those SHAs exist on their remotes.
-6. Commit subjects use an allowed type, a real scope, and describe the change accurately.
-7. `git pull origin dev` ran before committing.
-8. `git status --short` is clean (or holds only intentionally unstaged work — say which).
+3. `.claude/settings.local.json`, `.vscode/`, `.idea/`, `.planning/`, logs, build output, and secrets are absent from every commit.
+4. Commit subjects use an allowed type, a real scope, and describe the change accurately.
+5. `git pull origin dev` ran before committing (when a remote exists).
+6. `git status --short` is clean (or holds only intentionally unstaged work — say which).
 
 ## Reporting
 
-Report, per repository: branch, commit SHA and subject, push target, and merge state. Name anything deliberately left uncommitted and why. If a step was skipped or failed, say so plainly with the git output.
+Report: branch, commit SHA and subject, push target, and merge state. Name anything deliberately left uncommitted and why. If a step was skipped or failed, say so plainly with the git output.

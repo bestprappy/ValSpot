@@ -32,7 +32,7 @@ Hard rules:
 13. Every compound child that consumes context must use a typed custom hook (for example useSidebarContext) that throws a clear, descriptive error when used outside its parent provider.
 14. Enforce accessibility for compound widgets: semantic roles/ARIA attributes, focus management, visible focus states, and keyboard support (Tab/Shift+Tab, Escape, Arrow keys, Enter/Space) where applicable.
 15. If mock data is needed, always place it in data.ts (typed, exported, reusable).
-16. Follow `.claude/rules/client/styling-guide.md` for all styling decisions.
+16. Follow `.agents/rule/styling-guide.md` for all styling decisions.
 17. Do not use any; define clear TypeScript types/interfaces.
 18. Keep each file focused and production-ready.
 19. **Always check for and handle runtime errors:**
@@ -69,7 +69,7 @@ Folder structure sections:
    - Add stronger testing segmentation and ownership boundaries.
    - Trade-off: highest structure quality, highest complexity and onboarding cost.
 
-4. Navio default structure policy
+4. ValSpot default structure policy
    - Default to the Intermediate structure unless explicitly asked otherwise.
    - Keep page files as composition layers.
    - Keep feature-specific code near the feature.
@@ -88,7 +88,7 @@ Implementation workflow:
 8. Add typed context guard hooks with descriptive errors for invalid compound usage.
 9. Implement state with Jotai and async server state with TanStack Query.
 10. Add mock data in data.ts if needed.
-11. Apply styling from `.claude/rules/client/styling-guide.md`.
+11. Apply styling from `.agents/rule/styling-guide.md`.
 12. Optimize rendering and state flow.
 13. Verify accessibility interactions and ARIA semantics.
 14. Select the folder-structure section (Beginner, Intermediate, or Advanced) and justify the choice briefly.
