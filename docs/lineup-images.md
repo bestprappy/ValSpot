@@ -27,7 +27,7 @@ Example: `public/lineups/haven/phoenix/defense/c-cubby-1.png` is served at `/lin
    ```
 
 2. Save the screenshot as the file name it prints.
-3. Paste the printed entry into `LINEUPS` in `src/features/lineups/data.ts` and fill in the title, ability, technique (e.g. "Jump throw"), and position.
+3. Paste the printed entry into `LINEUPS` in `src/features/lineups/data.ts` and fill in the title, ability (a slug from `AGENT_ABILITIES` in `catalog.ts`, e.g. "hot-hands"), technique (e.g. "Jump throw"), and position.
 4. Commit and deploy.
 
 `position` is where to stand, in percent of the minimap: `{ x: 0, y: 0 }` is the top-left corner and `{ x: 100, y: 100 }` the bottom-right.

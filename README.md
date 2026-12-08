@@ -17,7 +17,6 @@ Pick an agent and a map to see my lineups: where to stand, where to aim, and whe
 - [Tailwind CSS v4](https://tailwindcss.com/) with OKLCH design tokens
 - [shadcn/ui](https://ui.shadcn.com/) on [Base UI](https://base-ui.com/)
 - [Jotai](https://jotai.org/) for UI state, [TanStack Query](https://tanstack.com/query) for server state
-- [next-themes](https://github.com/pacocoursey/next-themes) for light/dark mode
 
 ## Getting Started
 
